@@ -1,0 +1,5 @@
+﻿wezel,cisnienie_min,cisnienie_srednie,krokow_ponizej_progu,krokow_w_oknie,rzedna,pobor_bazowy,kroki_do_zbiornika,kroki_do_pompy,kroki_do_zrodla
+10,-0.65869004,16.554401,11,25,44.805600000000005,0.0,11,0,1
+40,4.7841663,6.0281696,25,25,40.203120000000006,0.0,1,11,12
+50,6.548172,7.9227343,25,25,35.5092,0.0,1,22,23
+20,9.172705,10.07992,25,25,39.3192,0.0,1,5,7

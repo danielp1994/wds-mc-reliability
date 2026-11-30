@@ -1,0 +1,12 @@
+SIEC hanoi: 34 przewodow, 0 pomp, 0 zaworow
+
+[CONTROLS]: 0 linii
+
+[RULES]: 0 linii
+
+[STATUS]: 0 linii
+
+WNTR - lista sterowan:
+
+REGULY/STATUSY DOTYCZACE PRZEWODOW (RUR):
+    BRAK - sterowanie dziala wylacznie na pompy/zawory

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pickle
+*.zip
+wyniki_rewizji/
+raport_rewizji/
+tmp_mc*/

@@ -1,0 +1,50 @@
+SIEC net3: 117 przewodow, 2 pomp, 0 zaworow
+
+[CONTROLS]: 18 linii
+    Link 10 OPEN AT TIME 1    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 15    -> [('10', 'POMPA')]
+    Link 10 OPEN AT TIME 25    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 39    -> [('10', 'POMPA')]
+    Link 10 OPEN AT TIME 49    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 63    -> [('10', 'POMPA')]
+    Link 10 OPEN AT TIME 73    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 87    -> [('10', 'POMPA')]
+    Link 10 OPEN AT TIME 97    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 111    -> [('10', 'POMPA')]
+    Link 10 OPEN AT TIME 121    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 135    -> [('10', 'POMPA')]
+    Link 10 OPEN AT TIME 145    -> [('10', 'POMPA')]
+    Link 10 CLOSED AT TIME 159    -> [('10', 'POMPA')]
+    Link 335 OPEN IF Node 1 BELOW 17.1    -> [('335', 'POMPA')]
+    Link 335 CLOSED IF Node 1 ABOVE 19.1    -> [('335', 'POMPA')]
+    Link 330 CLOSED IF Node 1 BELOW 17.1    -> [('330', 'RURA')]
+    Link 330 OPEN IF Node 1 ABOVE 19.1    -> [('330', 'RURA')]
+
+[RULES]: 0 linii
+
+[STATUS]: 1 linii
+    10              	Closed    -> [('10', 'POMPA')]
+
+WNTR - lista sterowan:
+    control 1: IF SYSTEM TIME IS 01:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 2: IF SYSTEM TIME IS 15:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 3: IF SYSTEM TIME IS 25:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 4: IF SYSTEM TIME IS 39:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 5: IF SYSTEM TIME IS 49:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 6: IF SYSTEM TIME IS 63:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 7: IF SYSTEM TIME IS 73:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 8: IF SYSTEM TIME IS 87:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 9: IF SYSTEM TIME IS 97:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 10: IF SYSTEM TIME IS 111:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 11: IF SYSTEM TIME IS 121:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 12: IF SYSTEM TIME IS 135:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 13: IF SYSTEM TIME IS 145:00:00 THEN PUMP 10 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:10.status']
+    control 14: IF SYSTEM TIME IS 159:00:00 THEN PUMP 10 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:10.status']
+    control 15: IF TANK 1 LEVEL BELOW 5.21208 THEN PUMP 335 STATUS IS OPEN PRIORITY 3  ->  ['HeadPump:335.status']
+    control 16: IF TANK 1 LEVEL ABOVE 5.821680000000001 THEN PUMP 335 STATUS IS CLOSED PRIORITY 3  ->  ['HeadPump:335.status']
+    control 17: IF TANK 1 LEVEL BELOW 5.21208 THEN PIPE 330 STATUS IS CLOSED PRIORITY 3  ->  ['Pipe:330.status']
+    control 18: IF TANK 1 LEVEL ABOVE 5.821680000000001 THEN PIPE 330 STATUS IS OPEN PRIORITY 3  ->  ['Pipe:330.status']
+
+REGULY/STATUSY DOTYCZACE PRZEWODOW (RUR):
+    [CONTROLS]: Link 330 CLOSED IF Node 1 BELOW 17.1
+    [CONTROLS]: Link 330 OPEN IF Node 1 ABOVE 19.1
