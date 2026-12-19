@@ -1,7 +1,7 @@
 # Monte Carlo reliability assessment of water distribution networks
 
 Code, network files and processed results for the paper
-*Analysis of the reliability of a water supply network using Monte Carlo simulation and the EPANET model*
+*A probabilistic framework for water distribution network reliability assessment using Monte Carlo simulation and pressure-driven hydraulic analysis*
 (submitted to the Bulletin of the Polish Academy of Sciences: Technical Sciences).
 This copy is anonymized for double-blind peer review.
 
