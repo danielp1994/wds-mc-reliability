@@ -10,7 +10,7 @@ This copy is anonymized for double-blind peer review.
 | Path | Content |
 | --- | --- |
 | `code/mc_rewizja.py` | Snapshot Monte Carlo simulation with pressure-driven analysis (WNTR 1.4.0, EPANET 2.2): main and instantaneous evaluation rules, N-1 analysis of all pipes, sensitivity and stability series |
-| `code/kontrola_rewizji.py` | Verification checks (baseline exclusion, control rules, N-1 agreement) |
+| `code/kontrola_rewizji.py` | Verification checks of the original runs (baseline exclusion, control rules, N-1 agreement); it needs the original run folders, which are not part of this repository, and is included for transparency; its outputs are in `results/excluded_nodes/` and `results/checks/` |
 | `networks/` | Net3, Hanoi and D-Town input files (third-party benchmark models, see *Sources*) |
 | `results/P/` | Six main series (basic and control series of each network, both evaluation rules), N-1 analysis and graph indicators |
 | `results/W/` | 36 sensitivity and stability series |
@@ -23,7 +23,7 @@ This copy is anonymized for double-blind peer review.
 ```
 conda env create -f environment.yml
 conda activate wds-mc-reliability
-python code/mc_rewizja.py --test          # short check (about 5 min)
+python code/mc_rewizja.py --test          # short check (a few minutes)
 python code/mc_rewizja.py --zadanie P     # main series and N-1 analysis
 python code/mc_rewizja.py --zadanie W     # sensitivity and stability series
 ```
@@ -31,9 +31,11 @@ python code/mc_rewizja.py --zadanie W     # sensitivity and stability series
 Run the commands from the repository root: the script looks for the `.inp` files below the
 working directory and writes its output to `./wyniki_rewizji/`. On seven worker processes,
 each of the last two commands takes about 1-1.5 h. Comments in the code and the names of
-output files and columns are in Polish; a glossary is given below.
+output files and columns are in Polish; a glossary is given below. The docstrings mention the
+authors' working folder and an earlier version of the script (`MC2.py`); neither is needed: the
+script draws the same scenarios itself and only compares them with `MC2.py` results if it finds them.
 
-## Parameters (Table 2 of the paper)
+## Parameters (Tables 1 and 2 and Section 2.7 of the paper)
 
 | Parameter | Value |
 | --- | --- |
@@ -44,7 +46,7 @@ output files and columns are in Polish; a glossary is given below.
 | Evaluation window | 24 h (D-Town: second day of a 48-h run) |
 | Service head | 21.09 m (Net3), 30 m (Hanoi), 25 m (D-Town); minimum pressure 0 m |
 | Sensitivity variants | lambda = 0.3 and 1.0; MTTR = 4 and 24 h; sigma = 0.05 and 0.15; service head ±10% |
-| Stability seeds | 101, 202, 303, 404 |
+| Stability seeds | 101, 202, 303, 404 (in addition to the reference seed 42) |
 
 ## Where the numbers of the paper come from
 
@@ -54,8 +56,8 @@ output files and columns are in Polish; a glossary is given below.
 | Nodal LOLP (Fig. 3) | `wezly_glowna.csv` of each series |
 | Pipe criticality and n_p (Table 5) | `przewody_glowna.csv` of the control series |
 | Snapshot-level results | `migawki_glowna.csv`, `migawki_chwila.csv` |
-| N-1 analysis (Section 4.6, Table 6) | `results/P/N1_<network>.csv`, `results/P/topologia_<network>.csv` |
-| Sensitivity and stability (Section 4.8, Table 7) | `results/W/*/podsumowanie.json`, `results/W_tabela9.csv`, `results/W_stabilnosc.csv` |
+| N-1 analysis (Section 4.6, last six rows of Table 6) | `results/P/N1_<network>.csv`, `results/P/topologia_<network>.csv` |
+| Sensitivity and stability (Section 4.8, Table 7) | `results/W/*/podsumowanie.json`, `results/W_tabela9.csv` (the name follows an earlier table numbering), `results/W_stabilnosc.csv` |
 | Summary of the main series | `results/P_podsumowanie.csv` |
 | Excluded nodes (Section 2.5) | `results/excluded_nodes/K6_wykluczone_<network>_okno<0 or 24>.csv` (D-Town: `okno24`) |
 
